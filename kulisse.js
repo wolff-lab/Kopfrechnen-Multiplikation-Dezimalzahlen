@@ -75,23 +75,18 @@ function cage(){
  }
  grain(c,33)
 }
-const particles=Array.from({length:85},()=>[Math.random(),Math.random(),Math.random(),Math.random()]);
-const dust=el('dust'),ctx=dust.getContext('2d');
-let last=0;
-function animate(t){
- if(t-last>32){
-  last=t;
-  const W=dust.width,H=dust.height;
-  ctx.clearRect(0,0,W,H);
-  for(const [x,y,z,s] of particles){
-   const f=(y+t*(.000021+z*.000032))%1;
-   ctx.fillStyle='rgba(255,195,102,'+Math.sin(f*Math.PI)*(.38+.33*Math.sin(s*90+t*.002))+')';
-   ctx.beginPath();ctx.arc((W*x+f*97+14*Math.sin(t*.001+s*30))%W,H*(1-f),.45+z*1.35,0,7);ctx.fill()
-  }
+// Paint motes only on resize. The compositor moves the layer during the shot.
+function fit(){
+ const dust=el('dust'),ctx=dust.getContext('2d');
+ dust.width=innerWidth;dust.height=innerHeight;
+ for(let i=0;i<120;i++){
+  ctx.fillStyle='rgba(255,195,102,'+(.08+Math.random()*.55)+')';
+  ctx.beginPath();
+  ctx.arc(Math.random()*dust.width,Math.random()*dust.height,.35+Math.random()*1.25,0,Math.PI*2);
+  ctx.fill()
  }
- if(!reduced.matches)requestAnimationFrame(animate)
+ cage()
 }
-function fit(){dust.width=innerWidth;dust.height=innerHeight;cage()}
-logo();padlock();fit();animate(0);
+logo();padlock();fit();
 let resizeTimer;
 addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(fit,90)});

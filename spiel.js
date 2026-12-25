@@ -49,12 +49,21 @@ function puzzle(){
   el('answers').append(b)
  }
 }
+function finishEscape(){
+ if(phase!=='escape')return;
+ show('end');
+ el('end').querySelector('h2').focus({preventScroll:true});
+}
+document.querySelector('.tunnel').addEventListener('animationend',event=>{
+ if(event.animationName==='walk'&&!reduced.matches)finishEscape()
+});
 function escapeScene(){
  show('escape');
  sfx.currentTime=0;if(!muted)play(sfx);
  el('solution').textContent=mode==='preview'?'Fluchtsequenz beendet':q.task+' = '+q.answer;
  el('again').textContent=mode==='preview'?'Noch einmal ansehen':'Neue Aufgabe';
- timer=setTimeout(()=>{show('end');el('end').querySelector('h2').focus()},reduced.matches?800:4900)
+ // Fallback for suppressed animations. Normally the camera signals arrival.
+ timer=setTimeout(finishEscape,reduced.matches?800:6900)
 }
 function home(){show('start');score.pause();score.currentTime=0;started=false}
 function openDialog(test){

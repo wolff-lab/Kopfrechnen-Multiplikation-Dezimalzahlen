@@ -21,7 +21,7 @@ function question(level){
  const tips=[
   'Rechne zuerst '+a+' · '+b+' ohne Komma. '+(d===1?'Setze das Komma eine Stelle von rechts.':'Zähle die Nachkommastellen beider Zahlen.'),
   a+' · '+b+' = '+n+'. Verschiebe das Komma von rechts um '+d+(d===1?' Stelle':' Stellen')+' nach links. Ergänze links Nullen, falls nötig.',
-  task+' = '+answer+'. Wähle dieses Ergebnis, um das Schloss zu öffnen.'
+  task+' = '+answer+'. Wähle dieses Ergebnis, um weiterzukommen.'
  ];
  return {task,answer,tips,options}
 }

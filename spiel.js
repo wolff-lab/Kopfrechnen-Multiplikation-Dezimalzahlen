@@ -23,7 +23,6 @@ function show(p){
  for(const id of ['start','quiz','intro','end'])el(id).hidden=id!==p;
  el('status').hidden=p!=='quiz';
  el('home').hidden=p==='start'||p==='end';
- el('test').hidden=p!=='start';
  if(p!=='escape')stop(sfx)
 }
 function start(){
@@ -154,7 +153,6 @@ function testRun(which){
  seen.clear();audioStart();puzzle()
 }
 stages.forEach(([name],i)=>el('stage').add(new Option((i+1)+' · '+name,i+1)));
-el('test').onclick=()=>openDialog(true);
 el('guide').onclick=()=>openDialog(false);
 el('close').onclick=()=>modal.close();
 el('go').onclick=el('begin').onclick=start;

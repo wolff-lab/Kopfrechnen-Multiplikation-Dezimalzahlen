@@ -19,7 +19,6 @@ button:focus-visible,select:focus-visible{outline:3px solid white;outline-offset
 svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
 .circle,.glass{color:#ffefd0;background:#031521b8;border:1px solid #e7cca878;box-shadow:0 3px 14px #0005,inset 0 0 0 3px #04162173;backdrop-filter:blur(8px);border-radius:50px;height:46px;font-size:14px;padding:0 18px}
 .circle{width:46px;padding:0}
-#test svg{width:18px;color:var(--gold)}
 #start,#end,#intro{position:absolute;inset:auto 0 0;flex-direction:column;text-align:center;padding:0 18px max(5.5dvh,env(safe-area-inset-bottom))}
 h1{margin:0 0 4dvh;line-height:1;width:min(78dvh,90vw);font:normal min(3.2dvh,4.6vw)/1.2 var(--serif);color:var(--gold)}
 #title{width:100%;display:block;filter:drop-shadow(0 6px 6px #000c)}

@@ -1,6 +1,6 @@
 'use strict';
 let phase,mode='play',q,errors=0,muted=false,started=false,timer,storyTimer,stage=1;
-let first=0,misses=0,seen=new Set(),movingOn=false;
+let first=0,misses=0,stageMisses=0,seen=new Set(),movingOn=false;
 const state={level:2,streak:0},trial={level:2,streak:0};
 const score=el('score'),sfx=el('foley'),modal=el('dialog');
 const play=audio=>audio.play().catch(()=>{});
@@ -41,7 +41,13 @@ function start(){
 }
 function puzzle(){
  movingOn=false;
+ stageMisses=0;
  build(stage);cue(stage);show('quiz');
+ newQuestion()
+}
+function newQuestion(){
+ // Replace only the exercise. Keep the current obstacle, scene and sound.
+
  const level=mode==='play'?state.level:(Number(el('level').value)||trial.level);
  el('name').textContent=stages[stage-1][0];
  el('count').textContent=(mode==='play'?'Station ':'Test · ')+stage+' / 15'+(mode==='play'?'':' · Stufe '+level);
@@ -52,7 +58,11 @@ function puzzle(){
  }
  const previous=q?.task;
  do{q=question(level)}while(q.task===previous||seen.has(q.task));
- if(mode==='play')seen.add(q.task);
+ if(mode==='play'){
+  seen.add(q.task);
+  // Keep the history smaller than the smallest pool (42 questions).
+  if(seen.size>30)seen.delete(seen.values().next().value)
+ }
  errors=0;
  el('task').textContent=q.task+' = ?';
  el('hint').textContent='';
@@ -60,14 +70,29 @@ function puzzle(){
  for(const option of q.options){
   let b=document.createElement('button');b.textContent=option;
   b.onclick=()=>{
-   if(phase!=='quiz'||b.disabled)return;
+   if(phase!=='quiz'||b.disabled||b.parentNode!==el('answers'))return;
    if(option!==q.answer){
-    b.disabled=true;el('hint').textContent=q.tips[errors++];return
+    b.disabled=true;
+    errors++;stageMisses++;
+    if(mode==='play')misses++;
+    if(errors===1){
+     el('hint').textContent=q.hint;
+     return
+    }
+    // Guard both pointer and keyboard input until the next exercise.
+    for(const choice of el('answers').children){
+     if(!choice.disabled)choice.classList.add('waiting');
+     choice.disabled=true
+    }
+    if(mode==='play')advance(state,errors);
+    else if(el('level').value==='0')advance(trial,errors);
+    el('hint').textContent='Zwei Versuche vorbei. Gleich kommt eine neue Aufgabe.';
+    timer=setTimeout(newQuestion,1500);
+    return
    }
    if(mode==='play'){
     advance(state,errors);
-    if(!errors)first++;
-    misses+=errors
+    if(!stageMisses)first++;
    }else if(el('level').value==='0')advance(trial,errors);
    escapeScene()
   };

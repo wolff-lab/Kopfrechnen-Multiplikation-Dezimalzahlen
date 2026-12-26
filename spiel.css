@@ -242,3 +242,4 @@ body[data-stage="12"] #inside{--arrival:1.9}
 @media(min-height:621px) and (orientation:landscape){
  .key{width:35%;height:10%}
 }
+#answers button.waiting:disabled{color:inherit;text-decoration:none;border-color:#dcb875;opacity:.65}

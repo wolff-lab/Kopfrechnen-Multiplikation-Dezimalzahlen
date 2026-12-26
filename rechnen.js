@@ -18,12 +18,9 @@ function question(level){
  const options=[answer,format(n,d-1),format(n,d+1),format(n+pick([a,b]),d)];
  for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]]}
  const task=format(a,x)+' · '+format(b,y);
- const tips=[
-  'Rechne zuerst '+a+' · '+b+' ohne Komma. '+(d===1?'Setze das Komma eine Stelle von rechts.':'Zähle die Nachkommastellen beider Zahlen.'),
-  a+' · '+b+' = '+n+'. Verschiebe das Komma von rechts um '+d+(d===1?' Stelle':' Stellen')+' nach links. Ergänze links Nullen, falls nötig.',
-  task+' = '+answer+'. Wähle dieses Ergebnis, um weiterzukommen.'
- ];
- return {task,answer,tips,options}
+ const hint='Noch ein Versuch! Rechne '+a+' · '+b+'. '+
+  (d===1?'Setze das Komma eine Stelle von rechts.':'Zähle die Nachkommastellen beider Zahlen.');
+ return {task,answer,hint,options}
 }
 function advance(state,errors){
  if(errors>=2)state.level=Math.max(1,state.level-1);
